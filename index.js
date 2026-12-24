@@ -1,10 +1,15 @@
 const express = require("express");
-const urlRoute = require("./routes/url");
+
 const path = require("path");
 const URL = require("./models/url");
-const staticRoute = require("./routes/staticRouter");
+
 const {connectToMongoDB} = require("./connect");
+
 const { handleRedirectingUrl } = require("./controllers/url");
+const staticRoute = require("./routes/staticRouter");
+const urlRoute = require("./routes/url");
+const userRoute = require('./routes/user');
+
 
 const app = express();
 const PORT = 8001;
@@ -18,7 +23,7 @@ app.set("views",path.resolve("./views"));
 app.use(express.json()); // to parse the json data
 app.use(express.urlencoded({ extended: false})); //to parse the form data
 
-
+app.use("/user", userRoute);
 app.use ("/url", urlRoute);
 app.use("/", staticRoute);
 app.get("/url/:shortId", handleRedirectingUrl);
