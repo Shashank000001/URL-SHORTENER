@@ -1,8 +1,9 @@
 const express = require("express");
 
 const path = require("path");
+const cookieParser = require('cookie-parser')
 const URL = require("./models/url");
-
+const { restrictToLoggedinUserOnly , checkAuth} =require('./middlewares/auth')
 const {connectToMongoDB} = require("./connect");
 
 const { handleRedirectingUrl } = require("./controllers/url");
@@ -19,13 +20,13 @@ connectToMongoDB("mongodb://localhost:27017/short-url").then(()=> console.log("M
 app.set("view engine", "ejs");
 app.set("views",path.resolve("./views"));
 
-
+app.use(cookieParser());
 app.use(express.json()); // to parse the json data
 app.use(express.urlencoded({ extended: false})); //to parse the form data
 
 app.use("/user", userRoute);
-app.use ("/url", urlRoute);
-app.use("/", staticRoute);
+app.use ("/url", restrictToLoggedinUserOnly, urlRoute);
+app.use("/",checkAuth , staticRoute);
 app.get("/url/:shortId", handleRedirectingUrl);
 // app.get("/test",async(req, res) =>{
 //     const allUrls = await URL.find({});

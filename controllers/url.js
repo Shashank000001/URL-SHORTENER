@@ -13,6 +13,7 @@ async function handleGenerateNewShortURL (req, res) {
         shortId: shortID,
         redirectURL: body.url,
         visitHistory: [],
+        createdBy: req.user._id,//req.user will come from middleware and id also
     });
     return res.render("home",{
         id: shortID,

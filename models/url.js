@@ -12,7 +12,13 @@ redirectURL: {
     required: true,
 },
 visitHistory: [{ timestamp: { type: Number } }], 
-} , { timestamps: true});
+createdBy: {//in createdBy=> i will you an id(who generated this url) which will ref to user
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "users",
+},
+} , 
+ { timestamps: true}
+);
 
 const URL = mongoose.model("url", urlSchema);
 module.exports = URL;  
