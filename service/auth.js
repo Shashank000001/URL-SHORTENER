@@ -1,14 +1,28 @@
 // This is basically a diary we talked in car parking example
 
-const sessionIdToUserMap = new Map(); // hashmap
+const jwt = require("jsonwebtoken");
+const secret= "Piyush$123@$";
 
+//create tokens
+function setUser(user){
 
-function setUser(id , user){
-    sessionIdToUserMap.set(id, user);
+    return jwt.sign(
+        {
+        _id: user._id,
+        email: user.email,      
+    },
+     secret
+    );
 } 
 
-function getUser(id) {
-    return sessionIdToUserMap.get(id);
+function getUser(token) {
+    if(!token) return null;
+    try{
+        return jwt.verify(token, secret);
+    }
+    catch(error){
+        return null;
+    }
 }
 
 module.exports = {
